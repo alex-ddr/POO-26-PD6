@@ -1,9 +1,11 @@
 package mvc;
 
 import datos.Editorial;
+import datos.Pago;
 import datos.Reserva;
 import datos.Stand;
 
+import java.time.YearMonth;
 import java.util.List;
 
 public class FileyVista {
@@ -49,6 +51,22 @@ public class FileyVista {
 
     public void mostrarReserva(Reserva r, String etiqueta) {
         System.out.println("  [" + etiqueta + "] " + r);
+    }
+
+    public void mostrarListaPagos(List<Pago> pagos, String titulo) {
+        System.out.println("--- " + titulo + " ---");
+        if (pagos.isEmpty()) System.out.println("  (sin registros)");
+        for (Pago p : pagos) System.out.println("  * " + p);
+        System.out.println();
+    }
+
+    public void mostrarPago(Pago p, String etiqueta) {
+        System.out.println("  [" + etiqueta + "] " + p);
+    }
+
+    public void mostrarResumenPagosMes(List<Pago> pagos, YearMonth ym) {
+        double total = pagos.stream().mapToDouble(Pago::getMonto).sum();
+        System.out.printf("  >> Total pagado en %s: $%.2f (%d pagos)%n", ym, total, pagos.size());
     }
 
     public void mostrarSeccion(String titulo) {
